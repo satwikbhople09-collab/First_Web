@@ -1,0 +1,1940 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#07111f">
+    <title>MERITX | Every return trip matters</title>
+    <style>
+        :root {
+            --bg: #07111f;
+            --panel: #0d1b2d;
+            --panel2: #10243a;
+            --ink: #edf5fc;
+            --muted: #9db0c5;
+            --line: #22364b;
+            --orange: #ff713d;
+            --lime: #c8f169;
+            --teal: #62ded0;
+            --gold: #ffc66b;
+            --radius: 18px
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            background: #081321;
+            color: var(--ink);
+            font: 15px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        .container {
+            width: min(1190px, 92%);
+            margin: auto
+        }
+
+        .topline {
+            background: #040b14;
+            border-bottom: 1px solid #17283b;
+            color: #9eb1c5;
+            font-size: 11px;
+            padding: 8px 0
+        }
+
+        .topline .container {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        .online {
+            color: var(--lime)
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: #07111fee;
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid #1a2a3c
+        }
+
+        .nav {
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 950;
+            letter-spacing: 2px;
+            font-size: 21px;
+            white-space: nowrap
+        }
+
+        .brandmark {
+            height: 37px;
+            width: 37px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--orange), #ff9b51);
+            display: grid;
+            place-items: center;
+            color: #07111f;
+            font-weight: 1000;
+            letter-spacing: -2px;
+            box-shadow: 0 6px 25px #ff713d35
+        }
+
+        .brand small {
+            display: block;
+            font-size: 9px;
+            color: #91a5ba;
+            letter-spacing: 1.7px;
+            font-weight: 650;
+            margin-top: -2px
+        }
+
+        .navlinks {
+            display: flex;
+            gap: 21px;
+            color: #bac9d8;
+            font-size: 12px
+        }
+
+        .navlinks a:hover {
+            color: var(--orange)
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            align-items: center
+        }
+
+        .btn {
+            border: 0;
+            border-radius: 11px;
+            padding: 11px 15px;
+            font-size: 12px;
+            font-weight: 850;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: .2s
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.07)
+        }
+
+        .primary {
+            background: var(--orange);
+            color: #180b06;
+            box-shadow: 0 8px 22px #ff713d20
+        }
+
+        .ghost {
+            background: transparent;
+            border: 1px solid #35485d;
+            color: #e8f1f8
+        }
+
+        .lime {
+            background: var(--lime);
+            color: #15200a
+        }
+
+        .soft {
+            background: #14263a;
+            color: #d9e6f1;
+            border: 1px solid #263a50
+        }
+
+        .small {
+            padding: 8px 11px;
+            font-size: 11px
+        }
+
+        .hamb {
+            display: none
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(ellipse at 80% 20%, #173d52 0, transparent 33%), radial-gradient(ellipse at 15% 90%, #35251e 0, transparent 30%), linear-gradient(135deg, #07111f, #0b1a2b 70%);
+            border-bottom: 1px solid #1b2e42
+        }
+
+        .hero:before {
+            content: "";
+            position: absolute;
+            width: 560px;
+            height: 560px;
+            border: 1px solid #ffffff0b;
+            border-radius: 50%;
+            right: -100px;
+            top: -140px;
+            box-shadow: 0 0 0 55px #ffffff04, 0 0 0 110px #ffffff03
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            align-items: center;
+            gap: 45px;
+            padding: 74px 0 76px;
+            position: relative;
+            z-index: 1
+        }
+
+        .eyebrow {
+            color: var(--orange);
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: flex;
+            gap: 9px;
+            align-items: center
+        }
+
+        .pulse {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--lime);
+            box-shadow: 0 0 0 5px #c8f1691d
+        }
+
+        .hero h1 {
+            font-size: clamp(43px, 5.5vw, 69px);
+            line-height: 1.01;
+            letter-spacing: -3.2px;
+            margin: 19px 0
+        }
+
+        .hero h1 span {
+            color: var(--orange)
+        }
+
+        .hero p {
+            max-width: 565px;
+            color: #b9c9d8;
+            font-size: 15px;
+            line-height: 1.85
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 25px 0 29px
+        }
+
+        .trustline {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            font-size: 11px;
+            color: #9eb2c5
+        }
+
+        .trustline b {
+            color: #edf5fc
+        }
+
+        .hero-visual {
+            min-height: 385px;
+            display: grid;
+            place-items: center;
+            position: relative
+        }
+
+        .mapcard {
+            width: min(460px, 100%);
+            background: #0d1c2e;
+            border: 1px solid #2b4056;
+            border-radius: 23px;
+            padding: 21px;
+            box-shadow: 0 28px 85px #0006;
+            transform: rotate(.7deg)
+        }
+
+        .cardhead {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11px;
+            color: #a8bbcd
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 9px;
+            border-radius: 40px;
+            background: #1b332d;
+            color: var(--lime);
+            font-size: 10px;
+            font-weight: 850
+        }
+
+        .route {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 24px 0
+        }
+
+        .city {
+            font-weight: 900;
+            font-size: 18px
+        }
+
+        .city small {
+            display: block;
+            font-size: 10px;
+            color: #93a8bc;
+            font-weight: 500;
+            margin-top: 3px
+        }
+
+        .routepath {
+            height: 2px;
+            border-top: 2px dashed #4c6277;
+            flex: 1;
+            position: relative
+        }
+
+        .routepath:after {
+            content: '➜';
+            position: absolute;
+            right: 40%;
+            top: -14px;
+            color: var(--orange);
+            background: #0d1c2e;
+            padding: 0 6px
+        }
+
+        .mapart {
+            height: 112px;
+            background: linear-gradient(120deg, #102940, #102235);
+            border: 1px solid #24394d;
+            border-radius: 14px;
+            position: relative;
+            overflow: hidden
+        }
+
+        .mapart svg {
+            width: 100%;
+            height: 100%
+        }
+
+        .loadinfo {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 13px
+        }
+
+        .loadinfo div {
+            background: #14263a;
+            padding: 12px;
+            border-radius: 11px
+        }
+
+        .loadinfo b {
+            font-size: 16px;
+            display: block
+        }
+
+        .loadinfo small {
+            font-size: 9px;
+            color: #95a9bd
+        }
+
+        .cardfoot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            font-size: 11px
+        }
+
+        .driver {
+            display: flex;
+            align-items: center;
+            gap: 9px
+        }
+
+        .avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 11px;
+            background: #d8f5b0;
+            color: #1d3311;
+            display: grid;
+            place-items: center;
+            font-weight: 950
+        }
+
+        .driver small {
+            display: block;
+            color: #91a6ba;
+            font-size: 9px
+        }
+
+        .floating {
+            position: absolute;
+            right: -7px;
+            bottom: 17px;
+            padding: 13px 16px;
+            background: var(--lime);
+            color: #15200a;
+            border-radius: 14px;
+            box-shadow: 0 15px 35px #0005;
+            font-size: 10px;
+            font-weight: 800;
+            transform: rotate(-3deg)
+        }
+
+        .floating b {
+            display: block;
+            font-size: 23px
+        }
+
+        .statbar {
+            background: #0b1928;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            padding: 21px 0
+        }
+
+        .stat {
+            padding: 5px 22px;
+            border-right: 1px solid #26394d
+        }
+
+        .stat:first-child {
+            padding-left: 0
+        }
+
+        .stat:last-child {
+            border: 0
+        }
+
+        .stat strong {
+            font-size: 24px;
+            letter-spacing: -1px
+        }
+
+        .stat span {
+            display: block;
+            color: #95a9bd;
+            font-size: 10px;
+            margin-top: 3px
+        }
+
+        .section {
+            padding: 76px 0
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 20px;
+            margin-bottom: 30px
+        }
+
+        .kicker {
+            color: var(--orange);
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 900
+        }
+
+        .section h2 {
+            font-size: clamp(29px, 4vw, 42px);
+            line-height: 1.1;
+            letter-spacing: -1.6px;
+            margin: 10px 0
+        }
+
+        .sub {
+            color: #9eb1c5;
+            line-height: 1.8;
+            font-size: 13px;
+            max-width: 620px
+        }
+
+        .grid3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px
+        }
+
+        .feature {
+            background: linear-gradient(145deg, #102136, #0c1a2a);
+            border: 1px solid #23384d;
+            border-radius: 18px;
+            padding: 23px;
+            transition: .2s
+        }
+
+        .feature:hover {
+            border-color: #5a6470;
+            transform: translateY(-3px)
+        }
+
+        .ico {
+            height: 44px;
+            width: 44px;
+            border-radius: 13px;
+            background: #2a201f;
+            color: var(--orange);
+            display: grid;
+            place-items: center;
+            font-size: 21px;
+            margin-bottom: 18px
+        }
+
+        .feature h3 {
+            font-size: 16px;
+            margin: 0 0 8px
+        }
+
+        .feature p {
+            font-size: 12px;
+            color: #9db1c4;
+            line-height: 1.8;
+            margin: 0
+        }
+
+        .tag {
+            display: inline-block;
+            background: #1d3024;
+            color: var(--lime);
+            font-size: 9px;
+            font-weight: 850;
+            padding: 6px 9px;
+            border-radius: 30px;
+            margin-top: 15px
+        }
+
+        .how {
+            background: #0a1726;
+            border-block: 1px solid #1a2c40
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 13px
+        }
+
+        .step {
+            position: relative;
+            background: #102136;
+            border: 1px solid #263b50;
+            border-radius: 17px;
+            padding: 20px
+        }
+
+        .stepnum {
+            font-size: 10px;
+            color: var(--orange);
+            font-weight: 900;
+            letter-spacing: 1.5px
+        }
+
+        .step h3 {
+            font-size: 15px;
+            margin: 12px 0 7px
+        }
+
+        .step p {
+            font-size: 11px;
+            line-height: 1.8;
+            color: #9db1c4;
+            margin: 0
+        }
+
+        .step:not(:last-child):after {
+            content: '→';
+            position: absolute;
+            right: -13px;
+            top: 24px;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: var(--orange);
+            color: #1d0b05;
+            display: grid;
+            place-items: center;
+            font-weight: 900;
+            z-index: 2
+        }
+
+        .market {
+            background: #0b1928
+        }
+
+        .market-layout {
+            display: grid;
+            grid-template-columns: .7fr 1.3fr;
+            gap: 30px;
+            align-items: start
+        }
+
+        .market-intro {
+            position: sticky;
+            top: 100px
+        }
+
+        .switcher {
+            display: flex;
+            background: #07111f;
+            padding: 5px;
+            border: 1px solid #24384d;
+            border-radius: 12px;
+            margin: 22px 0
+        }
+
+        .switcher button {
+            flex: 1;
+            background: transparent;
+            border: 0;
+            color: #8fa4b8;
+            border-radius: 8px;
+            padding: 10px 7px;
+            font-size: 11px;
+            font-weight: 850
+        }
+
+        .switcher button.active {
+            background: var(--orange);
+            color: #1b0a04
+        }
+
+        .demo-note {
+            font-size: 10px;
+            color: #849bb1;
+            line-height: 1.7
+        }
+
+        .listings {
+            display: grid;
+            gap: 12px
+        }
+
+        .listing {
+            background: #102136;
+            border: 1px solid #263b50;
+            border-radius: 17px;
+            padding: 18px
+        }
+
+        .listingtop {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px
+        }
+
+        .listing h3 {
+            margin: 0;
+            font-size: 15px
+        }
+
+        .muted {
+            font-size: 10px;
+            color: #91a7bc;
+            margin-top: 5px
+        }
+
+        .price {
+            text-align: right;
+            font-size: 20px;
+            font-weight: 950;
+            white-space: nowrap
+        }
+
+        .price small {
+            display: block;
+            color: #91a7bc;
+            font-size: 9px;
+            font-weight: 500
+        }
+
+        .minirow {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+            margin: 14px 0
+        }
+
+        .mini {
+            padding: 6px 8px;
+            background: #172c42;
+            color: #b4c6d6;
+            border-radius: 7px;
+            font-size: 9px;
+            font-weight: 750
+        }
+
+        .listingfoot {
+            border-top: 1px solid #273b50;
+            padding-top: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px
+        }
+
+        .rating {
+            color: var(--gold);
+            font-size: 10px;
+            font-weight: 850
+        }
+
+        .listingfoot .btn {
+            padding: 8px 11px;
+            font-size: 10px
+        }
+
+        .empty {
+            padding: 27px;
+            text-align: center;
+            border: 1px dashed #344a60;
+            border-radius: 17px;
+            color: #91a7bc;
+            font-size: 12px
+        }
+
+        .split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center
+        }
+
+        .impact {
+            background: #07111f
+        }
+
+        .impact-list {
+            display: grid;
+            gap: 12px;
+            margin-top: 22px
+        }
+
+        .impactrow {
+            display: flex;
+            gap: 12px;
+            padding: 13px 0;
+            border-bottom: 1px solid #213448
+        }
+
+        .check {
+            height: 27px;
+            width: 27px;
+            border-radius: 9px;
+            background: #263525;
+            color: var(--lime);
+            display: grid;
+            place-items: center;
+            flex-shrink: 0
+        }
+
+        .impactrow b {
+            font-size: 13px
+        }
+
+        .impactrow p {
+            font-size: 11px;
+            color: #9db1c4;
+            margin: 4px 0 0;
+            line-height: 1.7
+        }
+
+        .panel {
+            background: #0e2033;
+            border: 1px solid #263b50;
+            border-radius: 20px;
+            padding: 24px
+        }
+
+        .panel h3 {
+            margin: 0 0 6px;
+            font-size: 17px
+        }
+
+        .panel>p {
+            color: #9db1c4;
+            font-size: 11px;
+            line-height: 1.7
+        }
+
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #24394d
+        }
+
+        .metric:last-child {
+            border: 0
+        }
+
+        .metric span {
+            font-size: 11px;
+            color: #9db1c4
+        }
+
+        .metric b {
+            font-size: 19px;
+            color: var(--lime)
+        }
+
+        .pilotgrid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 13px
+        }
+
+        .pilotcard {
+            background: #102136;
+            border: 1px solid #263b50;
+            border-radius: 17px;
+            padding: 21px
+        }
+
+        .pilotcard .symbol {
+            font-size: 19px;
+            color: var(--orange)
+        }
+
+        .pilotcard b {
+            font-size: 25px;
+            display: block;
+            margin: 8px 0
+        }
+
+        .pilotcard span {
+            font-size: 11px;
+            color: #9db1c4;
+            line-height: 1.7
+        }
+
+        .cta {
+            background: linear-gradient(110deg, #ff713d, #ff9a55);
+            color: #210c05;
+            padding: 53px 0
+        }
+
+        .ctainner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px
+        }
+
+        .cta h2 {
+            font-size: clamp(28px, 4vw, 41px);
+            line-height: 1.1;
+            letter-spacing: -1.4px;
+            margin: 0 0 9px
+        }
+
+        .cta p {
+            margin: 0;
+            font-size: 13px;
+            color: #4d2011
+        }
+
+        .cta .btn {
+            background: #07111f;
+            color: white
+        }
+
+        .footer {
+            background: #040b14;
+            padding: 28px 0;
+            color: #90a4b9;
+            font-size: 10px
+        }
+
+        .foot {
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            flex-wrap: wrap;
+            align-items: center
+        }
+
+        .foot b {
+            color: #edf5fc
+        }
+
+        .modalback {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: #020811d9;
+            backdrop-filter: blur(8px);
+            padding: 18px;
+            overflow: auto
+        }
+
+        .modalback.show {
+            display: grid;
+            place-items: center
+        }
+
+        .modal {
+            width: min(520px, 100%);
+            background: #0e2033;
+            border: 1px solid #344b62;
+            border-radius: 22px;
+            padding: 25px;
+            box-shadow: 0 30px 100px #0009;
+            position: relative
+        }
+
+        .close {
+            position: absolute;
+            right: 16px;
+            top: 15px;
+            border: 1px solid #344b62;
+            background: #13283c;
+            color: #eaf3fa;
+            border-radius: 9px;
+            width: 31px;
+            height: 31px
+        }
+
+        .modal h2 {
+            font-size: 25px;
+            letter-spacing: -.7px;
+            margin: 4px 35px 6px 0
+        }
+
+        .modal p {
+            color: #9db1c4;
+            font-size: 12px;
+            line-height: 1.7
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin: 18px 0
+        }
+
+        .tabs button {
+            flex: 1;
+            border: 1px solid #31475d;
+            background: #102338;
+            color: #a7bbcd;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 850
+        }
+
+        .tabs button.active {
+            background: var(--orange);
+            color: #200a03;
+            border-color: var(--orange)
+        }
+
+        .field {
+            display: grid;
+            gap: 6px;
+            margin: 12px 0
+        }
+
+        .field label {
+            font-size: 10px;
+            color: #b4c6d6;
+            font-weight: 800
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            background: #071522;
+            border: 1px solid #2c4156;
+            color: #eef5fc;
+            padding: 12px;
+            border-radius: 10px;
+            outline: none
+        }
+
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            border-color: var(--orange)
+        }
+
+        .field textarea {
+            min-height: 75px;
+            resize: vertical
+        }
+
+        .formgrid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px
+        }
+
+        .notice {
+            background: #172d28;
+            border: 1px solid #31543d;
+            color: #c8f169;
+            padding: 11px;
+            border-radius: 10px;
+            font-size: 10px;
+            line-height: 1.7;
+            margin: 13px 0
+        }
+
+        .formmsg {
+            font-size: 11px;
+            color: var(--lime);
+            margin-top: 10px;
+            min-height: 18px
+        }
+
+        .dashboard {
+            display: none
+        }
+
+        .dashboard.show {
+            display: block
+        }
+
+        .dashhead {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            gap: 15px;
+            flex-wrap: wrap
+        }
+
+        .dashstats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 18px 0
+        }
+
+        .dashstats div {
+            padding: 13px;
+            background: #071522;
+            border: 1px solid #253a4f;
+            border-radius: 12px
+        }
+
+        .dashstats b {
+            display: block;
+            font-size: 20px
+        }
+
+        .dashstats small {
+            font-size: 9px;
+            color: #95a9bd
+        }
+
+        .dashitem {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            border-top: 1px solid #293e52;
+            padding: 13px 0;
+            font-size: 11px
+        }
+
+        .dashitem small {
+            display: block;
+            color: #95a9bd;
+            margin-top: 4px
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 150;
+            max-width: min(360px, 90vw);
+            padding: 13px 16px;
+            border-radius: 12px;
+            background: #d7f7a0;
+            color: #13200a;
+            font-weight: 800;
+            font-size: 12px;
+            box-shadow: 0 10px 40px #0005;
+            display: none
+        }
+
+        .toast.show {
+            display: block;
+            animation: pop .25s
+        }
+
+        @keyframes pop {
+            from {
+                transform: translateY(10px);
+                opacity: 0
+            }
+
+            to {
+                transform: none;
+                opacity: 1
+            }
+        }
+
+        .mobileonly {
+            display: none
+        }
+
+        @media(max-width:900px) {
+            .navlinks {
+                display: none
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 55px 0
+            }
+
+            .hero-visual {
+                min-height: 350px
+            }
+
+            .market-layout,
+            .split {
+                grid-template-columns: 1fr
+            }
+
+            .market-intro {
+                position: static
+            }
+
+            .grid3 {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .steps {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .step:nth-child(2):after {
+                display: none
+            }
+
+            .stat {
+                padding: 5px 12px
+            }
+
+            .stat strong {
+                font-size: 20px
+            }
+        }
+
+        @media(max-width:560px) {
+            .nav {
+                height: 66px
+            }
+
+            .brand {
+                font-size: 18px
+            }
+
+            .actions .ghost {
+                display: none
+            }
+
+            .actions .btn {
+                padding: 10px 11px
+            }
+
+            .hero h1 {
+                letter-spacing: -2px
+            }
+
+            .hero-grid {
+                padding: 45px 0
+            }
+
+            .hero-visual {
+                min-height: 320px
+            }
+
+            .mapcard {
+                padding: 15px
+            }
+
+            .floating {
+                right: 0;
+                bottom: 0
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px
+            }
+
+            .stat {
+                border: 0;
+                padding: 7px 0
+            }
+
+            .section {
+                padding: 55px 0
+            }
+
+            .section-head {
+                display: block
+            }
+
+            .grid3,
+            .pilotgrid {
+                grid-template-columns: 1fr
+            }
+
+            .steps {
+                grid-template-columns: 1fr
+            }
+
+            .step:after {
+                display: none !important
+            }
+
+            .ctainner {
+                display: block
+            }
+
+            .cta .btn {
+                margin-top: 20px
+            }
+
+            .formgrid {
+                grid-template-columns: 1fr
+            }
+
+            .dashstats {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .listingtop {
+                align-items: start
+            }
+
+            .price {
+                font-size: 17px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="topline">
+        <div class="container"><span>FREIGHT CAPACITY NETWORK · SMART LOAD MATCHING</span><span><span class="online">●
+                    SYSTEM ONLINE</span> &nbsp; Smart freight marketplace</span></div>
+    </div>
+    <header>
+        <div class="container nav"><a href="#home" class="brand"><span
+                    class="brandmark">M</span><span>MERITX<small>FREIGHT CAPACITY NETWORK</small></span></a>
+            <nav class="navlinks"><a href="#how">How it works</a><a href="#market">Find capacity</a><a
+                    href="#features">Features</a><a href="#impact">Impact</a><a href="#pilot">Pilot plan</a></nav>
+            <div class="actions"><button class="btn ghost" onclick="openAuth('driver')">Driver login</button><button
+                    class="btn primary" onclick="openAuth('transporter')">Get started ↗</button></div>
+        </div>
+    </header>
+    <main id="home">
+        <section class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <div class="eyebrow"><span class="pulse"></span> Turn empty kilometres into earnings</div>
+                    <h1>Filling every return trip through <span>smarter matching.</span></h1>
+                    <p>MERITX connects truck owners with MSMEs that need to move smaller shipments. Match spare truck
+                        capacity with the right cargo, pool part-loads, compare bids and make every return journey work
+                        harder.</p>
+                    <div class="hero-buttons"><button class="btn primary" onclick="openAuth('transporter')">Find a truck
+                            / post a load ↗</button><button class="btn ghost" onclick="openAuth('driver')">I'm a truck
+                            owner →</button></div>
+                    <div class="trustline"><span>✓ <b>Route-aware matching</b></span><span>✓ <b>Multi-load
+                                pooling</b></span><span>✓ <b>Ratings & transparent bids</b></span></div>
+                </div>
+                <div class="hero-visual">
+                    <div class="mapcard">
+                        <div class="cardhead"><span>✦ LIVE MATCH PREVIEW</span><span class="chip">● 92% route fit</span>
+                        </div>
+                        <div class="route">
+                            <div class="city">Nagpur<small>Origin · MH</small></div>
+                            <div class="routepath"></div>
+                            <div class="city">Mumbai<small>Destination · MH</small></div>
+                        </div>
+                        <div class="mapart"><svg viewBox="0 0 440 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M-10 20 C45 42 67 3 121 37 S204 94 260 54 S350 10 455 70" stroke="#29445c"
+                                    stroke-width="2" />
+                                <path d="M-10 88 C70 80 80 25 150 60 S255 103 310 45 S375 45 455 16" stroke="#263d53"
+                                    stroke-width="2" />
+                                <path d="M30 100 C95 72 114 84 151 62 S220 43 257 56 S331 64 400 18" stroke="#ff713d"
+                                    stroke-width="3" stroke-dasharray="5 5" />
+                                <circle cx="30" cy="100" r="6" fill="#c8f169" stroke="#07111f" stroke-width="3" />
+                                <circle cx="400" cy="18" r="6" fill="#ff713d" stroke="#07111f" stroke-width="3" />
+                                <g fill="#8299ae" font-size="9"><text x="18" y="84">NAGPUR</text><text x="360"
+                                        y="12">MUMBAI</text><text x="186" y="28">MATCHED CORRIDOR</text></g>
+                            </svg></div>
+                        <div class="loadinfo">
+                            <div><b>4.2 T</b><small>Free capacity</small></div>
+                            <div><b>3 loads</b><small>Pooling fit</small></div>
+                            <div><b>₹8,400</b><small>Illustrative quote</small></div>
+                        </div>
+                        <div class="cardfoot">
+                            <div class="driver"><span class="avatar">RK</span><span><b>Rajesh K. · Carrier</b><small>4.8
+                                        ★ · Demo verified profile</small></span></div><span class="chip">Match
+                                ready</span>
+                        </div>
+                    </div>
+                    <div class="floating"><b>↓ Empty km</b>More earning potential</div>
+                </div>
+            </div>
+        </section>
+        <div class="statbar">
+            <div class="container stats">
+                <div class="stat"><strong>1 → Many</strong><span>One truck, multiple part-loads</span></div>
+                <div class="stat"><strong>5–8%</strong><span>Proposed booking commission*</span></div>
+                <div class="stat"><strong>4–6 weeks</strong><span>Initial pilot duration</span></div>
+                <div class="stat"><strong>20 + 50</strong><span>Target owners + MSMEs</span></div>
+            </div>
+        </div>
+        <section class="section" id="features">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <div class="kicker">One platform · Two sides · One gap solved</div>
+                        <h2>Freight that moves smarter.</h2>
+                        <p class="sub">Built for small fleets and small businesses: fewer empty return journeys for
+                            carriers, more affordable part-load shipping for MSMEs.</p>
+                    </div><button class="btn soft" onclick="openAuth('transporter')">Open your dashboard ↗</button>
+                </div>
+                <div class="grid3">
+                    <article class="feature">
+                        <div class="ico">↔</div>
+                        <h3>Route & capacity matching</h3>
+                        <p>Compare route, departure window, available weight/volume, delivery deadline and cargo
+                            compatibility before showing a match.</p><span class="tag">CORE MATCH ENGINE</span>
+                    </article>
+                    <article class="feature">
+                        <div class="ico">▦</div>
+                        <h3>Multi-customer load pooling</h3>
+                        <p>Combine compatible part-loads heading in the same direction. Split freight costs
+                            transparently by capacity used.</p><span class="tag">SHARED TRUCK SPACE</span>
+                    </article>
+                    <article class="feature">
+                        <div class="ico">⇧</div>
+                        <h3>Urgent-load bidding</h3>
+                        <p>Shippers can add a premium for urgency. The carrier sees competing offers and chooses the
+                            load that fits best.</p><span class="tag">FAIR PRICE DISCOVERY</span>
+                    </article>
+                    <article class="feature">
+                        <div class="ico">★</div>
+                        <h3>Ratings & trust signals</h3>
+                        <p>Trip ratings, carrier profiles and a visible verification status help new customers make more
+                            confident choices.</p><span class="tag">TRUST LAYER</span>
+                    </article>
+                    <article class="feature">
+                        <div class="ico">◉</div>
+                        <h3>Delivery status & proof</h3>
+                        <p>A demo shipment timeline shows accepted, picked up, in transit and delivered states. Real GPS
+                            tracking needs a future integration.</p><span class="tag">TRACKING-READY UX</span>
+                    </article>
+                    <article class="feature">
+                        <div class="ico">☏</div>
+                        <h3>Voice, WhatsApp & local agents</h3>
+                        <p>Keep onboarding low-friction with assisted booking, simple language, phone-first workflows
+                            and local agents for less tech-confident users.</p><span class="tag">LOW-TECH
+                            FRIENDLY</span>
+                    </article>
+                    <article class="feature">
+                        <div class="ico">⌁</div>
+                        <h3>Smart redirect suggestions</h3>
+                        <p>If a return route has no suitable load, suggest nearby destinations or a compatible corridor
+                            instead of leaving the carrier to start the search from scratch.</p><span class="tag">SMART
+                            RE-DIRECT</span>
+                    </article>
+                    <article class="feature">
+                        <div class="ico">▤</div>
+                        <h3>Trip-wise reputation</h3>
+                        <p>Collect shipper feedback after each delivery and display the carrier's rating on future
+                            offers, helping reliable operators win repeat business.</p><span class="tag">RATINGS EARNED
+                            TRIP BY TRIP</span>
+                    </article>
+                    <article class="feature">
+                        <div class="ico">⌘</div>
+                        <h3>Fleet insights & toll records</h3>
+                        <p>Future-ready fleet views can summarise trip utilisation, route history and toll records. Toll
+                            refunds or automated telematics require partner integrations and validation.</p><span
+                            class="tag">FUTURE FLEET SUITE</span>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section class="section how" id="how">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <div class="kicker">Simple by design</div>
+                        <h2>From spare space to booked cargo.</h2>
+                        <p class="sub">A straightforward flow for both sides, designed to start manually in the pilot
+                            and become more automated as demand is proven.</p>
+                    </div>
+                </div>
+                <div class="steps">
+                    <div class="step">
+                        <div class="stepnum">STEP 01</div>
+                        <h3>Carrier posts a return trip</h3>
+                        <p>Enter route, departure date, truck type and remaining weight or volume capacity.</p>
+                    </div>
+                    <div class="step">
+                        <div class="stepnum">STEP 02</div>
+                        <h3>MSME posts a shipment</h3>
+                        <p>Share pickup, destination, cargo type, size, deadline and budget or urgency.</p>
+                    </div>
+                    <div class="step">
+                        <div class="stepnum">STEP 03</div>
+                        <h3>MERITX matches & pools</h3>
+                        <p>Rank route fit, timing, cargo compatibility and capacity. Group compatible part-loads.</p>
+                    </div>
+                    <div class="step">
+                        <div class="stepnum">STEP 04</div>
+                        <h3>Choose, book & confirm</h3>
+                        <p>Compare quotes/bids, confirm a booking, update shipment status and rate the trip.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="section market" id="market">
+            <div class="container market-layout">
+                <div class="market-intro">
+                    <div class="kicker">Explore the marketplace</div>
+                    <h2>Find your next<br>freight match.</h2>
+                    <p class="sub">Switch between available truck capacity and shipment requests, then send booking
+                        requests or submit freight offers.</p>
+                    <div class="switcher"><button id="tab-trucks" class="active" onclick="setMarket('trucks')">Available
+                            trucks</button><button id="tab-loads" onclick="setMarket('loads')">Loads to ship</button>
+                    </div><button class="btn primary" style="width:100%"
+                        onclick="openAuth(currentMarket==='trucks'?'driver':'transporter')" id="postBtn">+ Post truck
+                        capacity</button>
+                    <p class="demo-note">Explore available capacity, manage listings and review booking activity from
+                        your dashboard.</p>
+                </div>
+                <div class="listings" id="listingArea"></div>
+            </div>
+        </section>
+        <section class="section impact" id="impact">
+            <div class="container split">
+                <div>
+                    <div class="kicker">Why MERITX matters</div>
+                    <h2>Less waste on the road.<br>More value per trip.</h2>
+                    <p class="sub">The core idea is simple: truck owners often return empty while MSMEs struggle to
+                        afford a full truck for a small shipment. MERITX brings both sides together.</p>
+                    <div class="impact-list">
+                        <div class="impactrow"><span class="check">✓</span>
+                            <div><b>For truck owners & small fleets</b>
+                                <p>Earn additional revenue on a trip that may otherwise run empty; reduce dependence on
+                                    repeated broker calls.</p>
+                            </div>
+                        </div>
+                        <div class="impactrow"><span class="check">✓</span>
+                            <div><b>For MSMEs, wholesalers & distributors</b>
+                                <p>Access shared capacity and potentially lower costs than booking a dedicated full
+                                    truck for a small consignment.</p>
+                            </div>
+                        </div>
+                        <div class="impactrow"><span class="check">✓</span>
+                            <div><b>For the logistics ecosystem</b>
+                                <p>Improve utilisation and measure empty-return reduction, time to match, savings and
+                                    repeat bookings.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel">
+                    <h3>Business model & trust</h3>
+                    <p>Revenue assumptions from the pitch deck; validate them during the pilot.</p>
+                    <div class="metric"><span>Successful booking commission</span><b>5–8%*</b></div>
+                    <div class="metric"><span>Premium add-ons</span><b>Tracking · Insurance</b></div>
+                    <div class="metric"><span>Priority matching & verified badge</span><b>Optional</b></div>
+                    <div class="metric"><span>Future B2B subscriptions</span><b>Regular routes</b></div>
+                    <div class="notice">Prototype note: payment, escrow, insurance, carrier verification and live
+                        tracking are represented as product concepts only. Do not enter real payment details. These need
+                        secure integrations and operational processes before launch.</div>
+                </div>
+            </div>
+        </section>
+        <section class="section" id="pilot">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <div class="kicker">Pilot before scaling</div>
+                        <h2>Prove the corridor. Then grow.</h2>
+                        <p class="sub">The proposed pilot starts with manual matching and WhatsApp coordination,
+                            allowing the team to validate real demand before investing in advanced technology.</p>
+                    </div>
+                </div>
+                <div class="pilotgrid">
+                    <div class="pilotcard">
+                        <div class="symbol">⌖</div><b>Nagpur ↔ Mumbai</b><span>Start with one corridor, selected routes
+                            and repeatable freight lanes.</span>
+                    </div>
+                    <div class="pilotcard">
+                        <div class="symbol">♧</div><b>20 + 50</b><span>Target about 20 truck owners and 50 MSMEs over a
+                            4–6 week pilot.</span>
+                    </div>
+                    <div class="pilotcard">
+                        <div class="symbol">◷</div><b>4 key metrics</b><span>Empty return trips reduced, per-trip cost
+                            savings, time to match and repeat bookings.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="cta">
+            <div class="container ctainner">
+                <div>
+                    <h2>Every empty return trip is a wasted opportunity.</h2>
+                    <p>Let's turn spare capacity into earning — one better match at a time.</p>
+                </div><button class="btn" onclick="openAuth('transporter')">Get started with MERITX ↗</button>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="container foot">
+            <div><b>MERITX</b> · Freight Capacity Network<br>Smart Freight. Better Returns.</div>
+            <div>Every return trip matters.</div>
+            <div><a href="#home">Back to top ↑</a></div>
+        </div>
+    </footer>
+    <div class="modalback" id="authModal" role="dialog" aria-modal="true" aria-label="MERITX demo account">
+        <div class="modal"><button class="close" onclick="closeModal()" aria-label="Close">×</button>
+            <div id="authView">
+                <div class="eyebrow">MERITX ACCOUNT ACCESS</div>
+                <h2>Welcome to your freight desk.</h2>
+                <p>Sign in to access your freight dashboard.</p>
+                <div class="tabs"><button id="driverTab" class="active" onclick="setRole('driver')">🚚 Truck
+                        driver</button><button id="transTab" onclick="setRole('transporter')">📦 Transporter /
+                        MSME</button></div>
+                <form id="loginForm" onsubmit="loginDemo(event)">
+                    <div class="field"><label for="loginId">USER ID</label><input id="loginId" autocomplete="username"
+                            required value="driver"></div>
+                    <div class="field"><label for="loginKey">PASS KEY</label><input id="loginKey"
+                            autocomplete="current-password" required value="MERITX26"></div><button
+                        class="btn primary" style="width:100%" type="submit">Open dashboard ↗</button>
+                    <div class="formmsg" id="loginMsg"></div>
+                </form>
+                <!-- <div class="notice"><b>Access credentials</b><br>Driver 1: <b>driver@meritx.demo</b> ·
+                    <b>MERITX-DRIVER-26</b><br>Driver 2: <b>driver2@meritx.demo</b> ·
+                    <b>MERITX-DRIVER-27</b><br>Transporter 1: <b>shipper@meritx.demo</b> ·
+                    <b>MERITX-SHIP-26</b><br>Transporter 2: <b>shipper2@meritx.demo</b> · <b>MERITX-SHIP-27</b><br>These
+                    are sample credentials, not real security.</div> -->
+            </div>
+            <div class="dashboard" id="dashView">
+                <div class="dashhead">
+                    <div>
+                        <div class="eyebrow" id="dashRole">YOUR DASHBOARD</div>
+                        <h2 id="dashTitle">Good to see you.</h2>
+                        <p id="dashDesc">Manage your freight activity.</p>
+                    </div><button class="btn soft small" onclick="logoutDemo()">Log out</button>
+                </div>
+                <div class="dashstats">
+                    <div><b id="dashCount">3</b><small>Suggested matches</small></div>
+                    <div><b id="dashMoney">₹8,400</b><small>Illustrative value</small></div>
+                    <div><b>4.8 ★</b><small>Sample trust score</small></div>
+                </div>
+                <div class="panel" id="incomingPanel" style="margin:16px 0">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+                        <h3 style="margin:0">Incoming booking requests</h3><span class="chip" id="requestBadge">0
+                            new</span>
+                    </div>
+                    <p>Requests sent from the marketplace appear here.</p>
+                    <div id="incomingRequests" class="listings">
+                        <div class="empty">Loading booking requests…</div>
+                    </div><button class="btn soft small" style="margin-top:12px" onclick="renderIncomingRequests()">↻
+                        Refresh requests</button>
+                </div>
+                <div class="panel" id="liveTripPanel" style="margin:16px 0">
+                    <h3>Trip tracking & route map</h3>
+                    <p id="locationStatus">When a driver accepts a trip, location sharing can be started here.</p>
+                    <div id="tripMap" class="mapart" style="height:220px;display:grid;place-items:center;color:#9db1c4">
+                        No active trip yet</div><button class="btn soft small" style="margin-top:12px"
+                        onclick="shareDriverLocation()">◎ Share current location</button>
+                </div>
+                <div class="panel" id="bidPanel" style="margin:16px 0">
+                    <h3>Urgent bids awaiting driver decision</h3>
+                    <p>Shippers can offer a premium for urgent cargo. Driver must accept the offer.</p>
+                    <div id="incomingBids" class="listings"></div>
+                </div>
+                <div class="panel" id="poolPanel" style="margin:16px 0">
+                    <h3>Multi-load capacity pool</h3>
+                    <p>Combine compatible part-loads on one route, subject to total truck capacity and cargo
+                        compatibility.</p>
+                    <div id="poolLoads" class="listings"></div><button class="btn lime small" style="margin-top:12px"
+                        onclick="offerSpareCapacity()">＋ Invite another transporter</button>
+                </div>
+                <div class="panel">
+                    <h3>Quick actions</h3>
+                    <p>Manage listings and booking requests from your dashboard.</p>
+                    <div class="dashitem">
+                        <div><b id="quickOne">Post available truck</b><small id="quickOneSub">Share a route and free
+                                capacity.</small></div><button class="btn primary small"
+                            onclick="quickAction()">Open</button>
+                    </div>
+                    <div class="dashitem">
+                        <div><b>Explore matches</b><small>Review sample routes and shipment requests.</small></div>
+                        <button class="btn soft small"
+                            onclick="closeModal();document.querySelector('#market').scrollIntoView({behavior:'smooth'})">Explore</button>
+                    </div>
+                    <div class="dashitem" id="duplicatePostShipment">
+                        <div><b>Post a shipment</b><small>Publish cargo details and invite compatible carriers.</small>
+                        </div><button class="btn soft small" onclick="closeModal();openPost('load')">＋ Post
+                            shipment</button>
+                    </div>
+                    <div class="dashitem">
+                        <div><b>Shipment status</b><small id="shipmentStatusHelp">Drivers update their assigned
+                                shipment: Accepted → Picked up → In transit → Delivered.</small></div><button
+                            class="btn soft small" onclick="advanceShipment()">Update status</button>
+                    </div>
+                    <div class="dashitem">
+                        <div><b>Reset demo data</b><small>Clear saved demo listings, bookings, trips, bids and
+                                multi-load offers from this browser.</small></div><button class="btn soft small"
+                            onclick="resetMeritxData()">Reset data</button>
+                    </div>
+                    <div class="formmsg" id="dashMsg"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modalback" id="postModal" role="dialog" aria-modal="true" aria-label="Create demo listing">
+        <div class="modal"><button class="close" onclick="closePost()" aria-label="Close">×</button>
+            <div class="eyebrow">CREATE A LISTING</div>
+            <h2 id="postTitle">Post available truck capacity</h2>
+            <p id="postDesc">Share the route and capacity you have available.</p>
+            <form id="postForm" onsubmit="createListing(event)">
+                <div class="formgrid">
+                    <div class="field"><label for="fromCity">FROM CITY</label><input id="fromCity" required
+                            placeholder="e.g. Nagpur"></div>
+                    <div class="field"><label for="toCity">TO CITY</label><input id="toCity" required
+                            placeholder="e.g. Mumbai"></div>
+                </div>
+                <div class="formgrid">
+                    <div class="field"><label for="date">TRAVEL / PICKUP DATE</label><input id="date" type="date"
+                            required></div>
+                    <div class="field"><label for="capacity">WEIGHT / LOAD SIZE</label><input id="capacity" required
+                            placeholder="e.g. 2.5 tonnes"></div>
+                </div>
+                <div class="formgrid">
+                    <div class="field"><label for="cargo">CARGO / TRUCK TYPE</label><select id="cargo">
+                            <option>General goods</option>
+                            <option>Packaged food</option>
+                            <option>Textiles</option>
+                            <option>Industrial parts</option>
+                            <option>Fragile goods</option>
+                            <option>Open truck</option>
+                            <option>Closed container</option>
+                        </select></div>
+                    <div class="field"><label for="budget">EXPECTED PRICE (₹)</label><input id="budget" type="number"
+                            min="1" required placeholder="e.g. 6500"></div>
+                </div>
+                <div class="field"><label for="deadline">NOTES / DEADLINE</label><textarea id="deadline"
+                        placeholder="Delivery deadline, handling needs, or offer details"></textarea></div><button
+                    class="btn primary" style="width:100%" type="submit">Save listing ↗</button>
+                <div class="formmsg" id="postMsg"></div>
+            </form>
+            <div class="notice">Your listing is saved in this browser.</div>
+        </div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script>
+        const seedTrucks = [{ id: 1, from: 'Nagpur', to: 'Mumbai', date: '2026-10-20', capacity: '4.2 tonnes free', cargo: 'General goods', price: 8400, driver: 'Rajesh K.', rating: '4.8 ★', verified: true, note: 'Return trip · flexible pickup' }, { id: 2, from: 'Pune', to: 'Nagpur', date: '2026-10-21', capacity: '2.8 tonnes free', cargo: 'Industrial parts', price: 6900, driver: 'Amit S.', rating: '4.7 ★', verified: true, note: 'Closed truck · careful handling' }, { id: 3, from: 'Mumbai', to: 'Nashik', date: '2026-10-22', capacity: '5.0 tonnes free', cargo: 'Packaged food', price: 5200, driver: 'Sanjay P.', rating: '4.9 ★', verified: false, note: 'Morning departure · 1 stop possible' }];
+        const seedLoads = [{ id: 101, from: 'Nagpur', to: 'Mumbai', date: '2026-10-20', capacity: '1.2 tonnes', cargo: 'Textiles', price: 2600, driver: 'Vidarbha Textiles', rating: 'Deadline: 22 Oct', verified: true, note: 'Part-load · flexible pickup' }, { id: 102, from: 'Pune', to: 'Nagpur', date: '2026-10-21', capacity: '800 kg', cargo: 'Industrial parts', price: 1800, driver: 'Deccan Components', rating: 'Urgent bid open', verified: true, note: 'Urgent · bids welcome' }, { id: 103, from: 'Mumbai', to: 'Nashik', date: '2026-10-22', capacity: '1.6 tonnes', cargo: 'Packaged food', price: 2200, driver: 'FreshCart Wholesale', rating: 'Deadline: 23 Oct', verified: false, note: 'Pooled freight preferred' }];
+        let currentMarket = 'trucks', authRole = 'driver', postType = 'truck', activeUser = null, shipmentStep = 0;
+        function getCustom() { try { return JSON.parse(localStorage.getItem('meritxListings') || '[]') } catch (e) { return [] } } function saveCustom(v) { try { localStorage.setItem('meritxListings', JSON.stringify(v)) } catch (e) { } }
+        function getBookingRequests() { try { const v = JSON.parse(localStorage.getItem('meritxBookingRequests') || '[]'); return Array.isArray(v) ? v : [] } catch (e) { return [] } } function saveBookingRequests(v) { try { localStorage.setItem('meritxBookingRequests', JSON.stringify(v)); return true } catch (e) { toast('Browser storage is blocked. Please open this page in Chrome and allow site data.'); return false } }
+        function renderIncomingRequests() { const box = document.getElementById('incomingRequests'); if (!box) return; const badge = document.getElementById('requestBadge'); if (activeUser?.role === 'transporter') { renderTransporterBookings(); return } const requests = getBookingRequests().filter(r => !activeUser || r.driverId === activeUser.id).slice().reverse(); if (badge) badge.textContent = requests.filter(r => r.status === 'New').length + ' new'; box.innerHTML = requests.length ? requests.map(r => `<div class="dashitem"><div><b>${esc(r.from)} → ${esc(r.to)}</b><small>${esc(r.cargo)} · ${esc(r.capacity)} · ${esc(r.date)}<br>From ${esc(r.requester)} · ${money(r.price)} · <strong>${esc(r.status)}</strong></small></div>${r.status === 'New' ? `<button class="btn primary small" onclick="updateRequest(${Number(r.id)})">Accept booking</button>` : `<span class="chip">${esc(r.status)}</span>`}</div>`).join('') : '<div class="empty">No booking requests assigned to this driver yet.</div>' }
+        function updateRequest(id) { if (activeUser?.role !== 'driver') { toast('Only the assigned driver can accept a truck booking request.'); return } const requests = getBookingRequests(); const r = requests.find(x => Number(x.id) === Number(id)); if (!r || r.driverId !== activeUser.id) { toast('This booking is not assigned to your driver account.'); return } if (r.status !== 'New') { toast('This booking has already been handled.'); return } r.status = 'Accepted'; saveBookingRequests(requests); const trips = getArray('meritxTrips'); trips.push({ id: Date.now(), from: r.from, to: r.to, requester: r.requester, status: 'Accepted — awaiting pickup', offer: r.price, driverId: activeUser.id, bookingId: r.id, createdAt: new Date().toISOString() }); putArray('meritxTrips', trips); renderIncomingRequests(); renderTripMap(); toast('Booking accepted. It is visible only to this driver account.') }
+        function money(n) { return '₹' + Number(n).toLocaleString('en-IN') }
+        function setMarket(type) { currentMarket = type; document.getElementById('tab-trucks').classList.toggle('active', type === 'trucks'); document.getElementById('tab-loads').classList.toggle('active', type === 'loads'); document.getElementById('postBtn').textContent = type === 'trucks' ? '+ Post truck capacity' : '+ Post shipment'; renderListings() }
+        function renderListings() { const area = document.getElementById('listingArea'); let base = currentMarket === 'trucks' ? seedTrucks : seedLoads; let custom = getCustom().filter(x => currentMarket === 'trucks' ? x.kind === 'truck' : x.kind === 'load'); let items = [...custom, ...base]; area.innerHTML = items.map(x => `<article class="listing"><div class="listingtop"><div><h3>${esc(x.from)} <span style="color:var(--orange)">→</span> ${esc(x.to)}</h3><div class="muted">${currentMarket === 'trucks' ? '🚚 Available truck capacity' : '📦 Shipment request'} · ${esc(x.date || 'Flexible date')}</div></div><div class="price">${money(x.price)}<small>${currentMarket === 'trucks' ? 'indicative quote' : 'target freight budget'}</small></div></div><div class="minirow"><span class="mini">⚖ ${esc(x.capacity)}</span><span class="mini">▦ ${esc(x.cargo)}</span><span class="mini">${x.verified ? '✓ Profile marked verified' : '◌ New listing'}</span></div><div class="muted">${esc(x.note || 'Flexible booking details')}</div><div class="listingfoot"><span class="rating">${currentMarket === 'trucks' ? '★ ' + esc(x.rating || 'New profile') : esc(x.rating || 'MSME shipper')}</span><button class="btn ${currentMarket === 'trucks' ? 'primary' : 'lime'}" onclick="takeAction(${Number(x.id)},'${currentMarket}')">${currentMarket === 'trucks' ? 'Request booking' : 'Place a bid / offer'} ↗</button></div></article>`).join('') || '<div class="empty">No listings yet. Add one using the button on the left.</div>' }
+        function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) }
+        function toast(s) { const t = document.getElementById('toast'); t.textContent = s; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3000) }
+        function takeAction(id, type) { const all = [...seedTrucks, ...seedLoads, ...getCustom()]; const x = all.find(a => Number(a.id) === Number(id)); if (type === 'trucks') { const amt = x ? money(x.price) : 'the listed quote'; if (confirm(`Send a booking request for ${x ? x.from + ' → ' + x.to : 'this route'} at ${amt}?\n\nThe request will appear in the truck driver dashboard in this browser.`)) { if (x) { const requests = getBookingRequests(); requests.push({ id: Date.now(), truckId: x.id, from: x.from, to: x.to, date: x.date || 'Flexible', capacity: x.capacity, cargo: x.cargo, price: x.price, requester: 'Demo transporter / MSME', status: 'New', createdAt: new Date().toISOString() }); saveBookingRequests(requests) } renderIncomingRequests(); toast('Booking request sent! Open Driver Login in this browser to view it.') } } else { const offer = prompt('Enter your bid amount in ₹ (no payment will be made):', String(x?.price || 2000)); if (offer && Number(offer) > 0) toast('Demo bid of ' + money(offer) + ' noted locally. No driver was contacted.') } }
+        function openAuth(role = 'driver') { role = (role === 'truck' || role === 'truck-owner' || role === 'owner') ? 'driver' : role; authRole = role; document.getElementById('authModal').classList.add('show'); document.getElementById('authView').style.display = 'block'; document.getElementById('dashView').classList.remove('show'); setRole(role); document.getElementById('loginMsg').textContent = ''; } function closeModal() { document.getElementById('authModal').classList.remove('show') } function setRole(role) { role = (role === 'truck' || role === 'truck-owner' || role === 'owner') ? 'driver' : role; authRole = role; const d = role === 'driver'; document.getElementById('driverTab').classList.toggle('active', d); document.getElementById('transTab').classList.toggle('active', !d); document.getElementById('loginId').value = d ? 'driver@meritx.demo' : 'shipper@meritx.demo'; document.getElementById('loginKey').value = d ? 'MERITX-DRIVER-26' : 'MERITX-SHIP-26'; document.getElementById('loginMsg').textContent = '' }
+        function loginDemo(e) { e.preventDefault(); const id = document.getElementById('loginId').value.trim(), key = document.getElementById('loginKey').value.trim(); const accounts = { driver: { 'driver@meritx.demo': 'MERITX-DRIVER-26', 'driver2@meritx.demo': 'MERITX-DRIVER-27' }, transporter: { 'shipper@meritx.demo': 'MERITX-SHIP-26', 'shipper2@meritx.demo': 'MERITX-SHIP-27' } }; const ok = accounts[authRole] && accounts[authRole][id] === key; if (!ok) { document.getElementById('loginMsg').textContent = 'The credentials do not match. Please check the access details and try again.'; return } activeUser = { role: authRole, id }; document.getElementById('authView').style.display = 'none'; document.getElementById('dashView').classList.add('show'); const d = authRole === 'driver'; document.getElementById('dashRole').textContent = d ? 'TRUCK DRIVER DESK' : 'TRANSPORTER / MSME DESK'; document.getElementById('dashTitle').textContent = d ? ('Welcome back, ' + (id.startsWith('driver2') ? 'Amit' : 'Rajesh') + '.') : ('Welcome, ' + (id.startsWith('shipper2') ? 'Transporter 2' : 'shipper') + '.'); document.getElementById('dashDesc').textContent = d ? 'Post truck capacity, review booking requests, and send spare-capacity offers to transporters.' : 'Post shipments, accept driver multi-load offers, place urgent bids, and track accepted trips.'; document.getElementById('dashCount').textContent = d ? '3' : '5'; document.getElementById('dashMoney').textContent = d ? '₹8,400' : '₹2,600'; document.getElementById('quickOne').textContent = d ? 'Post available truck' : 'Post a shipment'; document.getElementById('quickOneSub').textContent = d ? 'Share your route and free capacity.' : 'Tell carriers what needs to move.'; document.getElementById('dashMsg').textContent = 'Demo session active in this browser.'; renderIncomingRequests(); renderBids(); renderPoolLoads(); renderTripMap(); if (!d) renderTransporterBookings(); document.getElementById('liveTripPanel').style.display = d ? 'block' : 'none'; document.getElementById('bidPanel').querySelector('h3').textContent = d ? 'Urgent bids awaiting your decision' : 'Your urgent bids'; document.getElementById('bidPanel').querySelector('p').textContent = d ? 'Review premium offers and accept only the jobs you can complete.' : 'Bids you place appear here; the assigned driver must accept them.'; document.getElementById('incomingPanel').querySelector('h3').textContent = d ? 'Truck booking requests assigned to you' : 'Your truck booking requests'; document.getElementById('incomingPanel').querySelector('p').textContent = d ? 'Accept or review only requests assigned to this driver account.' : 'Track the status of truck bookings you have requested.'; document.querySelector('#poolPanel h3').textContent = d ? 'Send spare-capacity offers to transporters' : 'Driver multi-load offers'; document.querySelector('#poolPanel p').textContent = d ? 'Only drivers can send these offers. Transporters review and accept them from their dashboard.' : 'Accept a driver’s spare-capacity offer to add your shipment to the truck. Only transporters can accept these offers.'; document.querySelector('#poolPanel button').textContent = d ? '＋ Send spare-capacity offer' : 'Offers are accepted above'; document.querySelector('#poolPanel button').style.display = d ? 'inline-flex' : 'none'; document.getElementById('authModal').scrollTop = 0; document.getElementById('dashView').scrollIntoView({ block: 'start', behavior: 'smooth' }) }
+        function logoutDemo() { activeUser = null; document.getElementById('dashView').classList.remove('show'); document.getElementById('authView').style.display = 'block'; toast('Logged out of the demo session.') }
+        function quickAction() { closeModal(); openPost(activeUser?.role === 'driver' ? 'truck' : 'load') }
+        function advanceShipment() {
+            if (activeUser?.role !== 'driver') { toast('Only the assigned driver can update shipment progress.'); return }
+            const trips = getArray('meritxTrips'); const t = trips.filter(x => x.driverId === activeUser.id && !['Delivered', 'Completed'].includes(x.status)).slice(-1)[0];
+            if (!t) { document.getElementById('dashMsg').textContent = 'No active shipment to update. Accept a booking or urgent job first.'; toast('No active shipment'); return }
+            const states = ['Accepted', 'Picked up', 'In transit', 'Delivered']; let idx = states.indexOf(t.status); if (idx < 0) idx = 0; else if (idx >= states.length - 1) { toast('Shipment is already delivered.'); return } else idx++;
+            t.status = states[idx]; t.updatedAt = new Date().toISOString(); putArray('meritxTrips', trips);
+            if (t.bookingId) { const req = getBookingRequests(), r = req.find(x => Number(x.id) === Number(t.bookingId)); if (r) { r.status = states[idx]; saveBookingRequests(req) } }
+            document.getElementById('dashMsg').textContent = 'Shipment status: ' + states[idx] + '. ' + (states[idx] === 'Delivered' ? 'Your truck is available for a new booking.' : 'Update again when the shipment reaches the next stage.');
+            renderTripMap(); renderIncomingRequests(); toast('Shipment status updated: ' + states[idx]);
+        }
+        function resetMeritxData() {
+            if (!confirm('Reset all MERITX demo data saved in this browser? This clears custom listings, booking requests, trips, urgent bids and multi-load offers.')) return;
+            ['meritxListings', 'meritxBookingRequests', 'meritxTrips', 'meritxUrgentBids', 'meritxPoolLoads'].forEach(k => localStorage.removeItem(k));
+            shipmentStep = 0; document.getElementById('dashMsg').textContent = 'Demo data reset. Sample marketplace listings remain available.';
+            renderListings(); renderIncomingRequests(); renderBids(); renderPoolLoads(); renderTripMap(); toast('MERITX demo data reset in this browser.');
+        }
+        function openPost(kind) { postType = kind; document.getElementById('postTitle').textContent = kind === 'truck' ? 'Post available truck capacity' : 'Post an MSME shipment'; document.getElementById('postDesc').textContent = kind === 'truck' ? 'Share a return route, date and remaining truck capacity.' : 'Tell carriers where your cargo needs to go and your target freight budget.'; document.getElementById('postModal').classList.add('show'); document.getElementById('postMsg').textContent = ''; document.getElementById('postForm').reset(); document.getElementById('date').value = new Date(Date.now() + 86400000).toISOString().slice(0, 10) } function closePost() { document.getElementById('postModal').classList.remove('show') }
+        function createListing(e) { e.preventDefault(); const custom = getCustom(); custom.unshift({ id: Date.now(), kind: postType, from: document.getElementById('fromCity').value.trim(), to: document.getElementById('toCity').value.trim(), date: document.getElementById('date').value, capacity: document.getElementById('capacity').value.trim(), cargo: document.getElementById('cargo').value, price: Number(document.getElementById('budget').value), driver: postType === 'truck' ? 'Demo carrier' : 'Demo shipper', ownerId: activeUser?.id || null, driverId: postType === 'truck' ? (activeUser?.role === 'driver' ? activeUser.id : null) : null, rating: 'New listing', verified: false, note: document.getElementById('deadline').value.trim() || 'Created via MERITX' }); saveCustom(custom); document.getElementById('postMsg').textContent = 'Saved to this browser. Switch marketplace tabs to view your listing.'; currentMarket = postType === 'truck' ? 'trucks' : 'loads'; setMarket(currentMarket); toast('Demo listing saved locally.'); setTimeout(closePost, 900) }
+        document.getElementById('postBtn').addEventListener('click', () => openPost(currentMarket === 'trucks' ? 'truck' : 'load'));
+        window.addEventListener('storage', e => { if (e.key === 'meritxBookingRequests' && document.getElementById('dashView')?.classList.contains('show')) renderIncomingRequests() });
+        document.getElementById('authModal').addEventListener('click', e => { if (e.target.id === 'authModal') closeModal() }); document.getElementById('postModal').addEventListener('click', e => { if (e.target.id === 'postModal') closePost() }); document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closePost() } }); renderListings();
+
+        // MERITX demo extensions: shared browser data for two drivers and two transporters.
+        function getArray(key) { try { const v = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(v) ? v : [] } catch (e) { return [] } }
+        function putArray(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); return true } catch (e) { toast('Could not save in this browser.'); return false } }
+        function renderBids() { const el = document.getElementById('incomingBids'); if (!el) return; const bids = getArray('meritxUrgentBids'); el.innerHTML = bids.length ? bids.slice().reverse().map(b => `<div class="dashitem"><div><b>${esc(b.from)} → ${esc(b.to)} · ${money(b.offer)}</b><small>${esc(b.cargo)} · ${esc(b.weight)} · ${esc(b.requester)}<br>Base ${money(b.base)} + urgency premium ${money(Math.max(0, b.offer - b.base))} · <strong>${esc(b.status)}</strong></small></div>${activeUser?.role === 'driver' && b.status === 'Awaiting driver' ? `<button class="btn primary small" onclick="acceptUrgentBid(${Number(b.id)})">Accept bid</button>` : ''}</div>`).join('') : '<div class="empty">No urgent bids yet. A transporter can place one from a shipment listing.</div>' }
+        function acceptUrgentBid(id) { const bids = getArray('meritxUrgentBids'), b = bids.find(x => Number(x.id) === Number(id)); if (!b) return; b.status = 'Accepted by ' + activeUser.id; putArray('meritxUrgentBids', bids); const trips = getArray('meritxTrips'); trips.push({ id: Date.now(), from: b.from, to: b.to, requester: b.requester, status: 'In transit', offer: b.offer, driverId: activeUser.id, createdAt: new Date().toISOString() }); putArray('meritxTrips', trips); renderBids(); renderTripMap(); toast('Urgent bid accepted. Trip tracking is ready.') }
+        function renderPoolLoads() { const el = document.getElementById('poolLoads'); if (!el) return; const allPool = getArray('meritxPoolLoads'); const pool = activeUser?.role === 'driver' ? allPool.filter(x => x.requester === activeUser.id) : allPool; if (activeUser?.role === 'driver') { el.innerHTML = pool.length ? pool.slice().reverse().map(x => `<div class="dashitem"><div><b>${esc(x.from)} → ${esc(x.to)} · ${esc(x.weight)}</b><small>${esc(x.requester)} · ${esc(x.cargo)} · ${esc(x.status)}${x.acceptedBy ? ' · Accepted by ' + esc(x.acceptedBy) : ''}</small></div><span class="chip">${x.status === 'Offered' ? 'Waiting for transporter' : esc(x.status)}</span></div>`).join('') : '<div class="empty">No spare-capacity offers yet. Drivers can send an offer to transporters.</div>'; } else { el.innerHTML = pool.length ? pool.slice().reverse().map(x => `<div class="dashitem"><div><b>${esc(x.from)} → ${esc(x.to)} · ${esc(x.weight)}</b><small>Driver offer · ${esc(x.cargo)} · ${esc(x.status)}${x.acceptedBy ? ' · ' + esc(x.acceptedBy) : ''}</small></div>${x.status === 'Offered' ? `<button class="btn primary small" onclick="acceptPoolLoad(${Number(x.id)})">Accept driver offer</button>` : `<span class="chip">${esc(x.status)}</span>`}</div>`).join('') : '<div class="empty">No driver capacity offers yet. Drivers will send spare-capacity requests here for you to accept.</div>'; } }
+        function offerSpareCapacity() { if (activeUser?.role !== 'driver') { toast('Only drivers can send spare-capacity offers.'); return } const from = prompt('Truck route — FROM city', 'Nagpur'); if (!from) return; const to = prompt('Truck route — TO city', 'Mumbai'); if (!to) return; const cap = Number(prompt('Total truck capacity in tonnes', '50')); if (!cap || cap <= 0) return; const used = Number(prompt('Already booked load in tonnes', '20')); if (used < 0 || used > cap) { toast('Booked load must fit within truck capacity.'); return } const spare = cap - used; if (spare <= 0) { toast('No spare capacity remains.'); return } const arr = getArray('meritxPoolLoads'); arr.push({ id: Date.now(), from, to, weight: spare + ' tonnes spare of ' + cap + ' tonnes', capacity: cap, used, spare, requester: activeUser.id, cargo: 'General goods', status: 'Offered', createdAt: new Date().toISOString() }); putArray('meritxPoolLoads', arr); renderPoolLoads(); toast('Spare-capacity offer sent to transporters. Transporters can accept it from their dashboard.'); }
+        function acceptPoolLoad(id) { if (activeUser?.role !== 'transporter') { toast('Only a transporter can accept a driver capacity offer.'); return } const arr = getArray('meritxPoolLoads'), x = arr.find(y => Number(y.id) === Number(id)); if (!x || x.status !== 'Offered') return; const weight = Number(prompt('How many tonnes do you want to ship? Maximum ' + x.spare + ' tonnes', String(Math.min(5, x.spare)))); if (!weight || weight <= 0 || weight > x.spare) { toast('Shipment must fit within remaining truck capacity.'); return } x.status = 'Accepted'; x.acceptedBy = activeUser.id; x.acceptedWeight = weight; x.spare -= weight; x.weight = weight + ' tonnes accepted · ' + x.spare + ' tonnes still free'; putArray('meritxPoolLoads', arr); renderPoolLoads(); toast('Driver offer accepted. Load added to the pooled trip.'); }
+        function renderTransporterBookings() { const el = document.getElementById('incomingRequests'); if (!el || activeUser?.role !== 'transporter') return; const requests = getBookingRequests().filter(r => !r.requesterId || r.requesterId === activeUser.id).slice().reverse(); el.innerHTML = requests.length ? requests.map(r => `<div class="dashitem"><div><b>${esc(r.from)} → ${esc(r.to)}</b><small>${esc(r.cargo)} · ${esc(r.capacity)} · ${money(r.price)} · <strong>${esc(r.status)}</strong></small></div></div>`).join('') : '<div class="empty">Your booking requests and status will appear here.</div>' }
+        function renderTripMap() { const box = document.getElementById('tripMap'), status = document.getElementById('locationStatus'); if (!box || !status) return; const allTrips = getArray('meritxTrips'); const trips = activeUser?.role === 'driver' ? allTrips.filter(t => t.driverId === activeUser.id) : []; if (!trips.length) { box.innerHTML = 'No accepted trip yet'; status.textContent = 'Accept an urgent bid or booking request to start trip tracking.'; return } const t = trips[trips.length - 1]; status.textContent = 'Active demo trip: ' + t.from + ' → ' + t.to + ' · ' + t.status + '. Click Share current location to request device location.'; const q = encodeURIComponent(t.from + ' to ' + t.to); box.innerHTML = `<iframe title="Trip route map" width="100%" height="220" style="border:0;border-radius:12px" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=72.5%2C18.8%2C80.0%2C21.5&layer=mapnik"></iframe><div style="margin-top:6px"><a class="btn soft small" target="_blank" rel="noopener" href="https://www.openstreetmap.org/search?query=${q}">Open route map ↗</a></div>` }
+        function shareDriverLocation() { const status = document.getElementById('locationStatus'); if (!navigator.geolocation) { status.textContent = 'This browser does not provide location access. The route map is still available.'; return } status.textContent = 'Requesting location permission…'; navigator.geolocation.getCurrentPosition(pos => { const lat = pos.coords.latitude, lon = pos.coords.longitude; const url = 'https://www.openstreetmap.org/?mlat=' + lat + '&mlon=' + lon + '#map=14/' + lat + '/' + lon; status.innerHTML = 'Current device location shared for this demo: ' + lat.toFixed(5) + ', ' + lon.toFixed(5) + ' · <a target="_blank" rel="noopener" href="' + url + '">View location map ↗</a>'; const trips = getArray('meritxTrips'); if (trips.length) { trips[trips.length - 1].lat = lat; trips[trips.length - 1].lon = lon; putArray('meritxTrips', trips) } }, () => { status.textContent = 'Location permission was denied or unavailable. Open the route map manually; location is not being shared.' }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 }) }
+        // Booking actions retain requester identity and update dashboards in the same browser profile.
+        const originalTakeAction = takeAction;
+        takeAction = function (id, type) { const all = [...seedTrucks, ...seedLoads, ...getCustom()]; const x = all.find(a => Number(a.id) === Number(id)); if (type === 'trucks') { const amt = x ? money(x.price) : 'the listed quote'; if (confirm(`Send a booking request for ${x ? x.from + ' → ' + x.to : 'this route'} at ${amt}?`)) { if (x) { const requests = getBookingRequests(); requests.push({ id: Date.now(), truckId: x.id, from: x.from, to: x.to, date: x.date || 'Flexible', capacity: x.capacity, cargo: x.cargo, price: x.price, requester: activeUser?.id || 'shipper@meritx.demo', requesterId: activeUser?.id || 'shipper@meritx.demo', driverId: (x.driverId || (Number(x.id) === 2 ? 'driver2@meritx.demo' : 'driver@meritx.demo')), status: 'New', createdAt: new Date().toISOString() }); saveBookingRequests(requests) } renderIncomingRequests(); toast('Booking request sent. Sign in as a driver in this same browser to review it.') } } else { const base = Number(x?.price || 2000); const offer = prompt('Urgent shipment bid in ₹. Add a premium if delivery is urgent:', String(Math.round(base * 1.2))); if (offer && Number(offer) > 0) { const bids = getArray('meritxUrgentBids'); bids.push({ id: Date.now(), from: x?.from || 'Nagpur', to: x?.to || 'Mumbai', cargo: x?.cargo || 'General goods', weight: x?.capacity || '1 tonne', base, offer: Number(offer), requester: activeUser?.id || 'Transporter demo', status: 'Awaiting driver', createdAt: new Date().toISOString() }); putArray('meritxUrgentBids', bids); toast('Urgent bid sent. A driver must accept it.'); renderBids() } } };
+        window.addEventListener('storage', e => { if (['meritxBookingRequests', 'meritxUrgentBids', 'meritxPoolLoads', 'meritxTrips'].includes(e.key)) { renderIncomingRequests(); renderBids(); renderPoolLoads(); renderTripMap(); if (activeUser?.role === 'transporter') renderTransporterBookings() } });
+
+    </script>
+    <script>
+        // MERITX workflow corrections: role-specific views, isolated trips and truck availability lock.
+        function activeTripForDriver(driverId) { return getArray('meritxTrips').find(t => t.driverId === driverId && t.status !== 'Delivered' && t.status !== 'Completed') || null }
+        function updateRequest(id) {
+            if (activeUser?.role !== 'driver') { toast('Only a driver can accept a transporter truck-booking request.'); return }
+            const busy = activeTripForDriver(activeUser.id); if (busy) { toast('Your truck is already assigned to an active trip. Complete that trip before accepting another booking.'); return }
+            const requests = getBookingRequests(), r = requests.find(x => Number(x.id) === Number(id));
+            if (!r || r.driverId !== activeUser.id) { toast('This request is not assigned to your driver account.'); return }
+            if (r.status !== 'New') { toast('This request has already been handled.'); return }
+            r.status = 'Accepted'; saveBookingRequests(requests);
+            const trips = getArray('meritxTrips'); trips.push({ id: Date.now(), from: r.from, to: r.to, requester: r.requester, requesterId: r.requesterId, status: 'Accepted', offer: r.price, driverId: activeUser.id, bookingId: r.id, createdAt: new Date().toISOString() }); putArray('meritxTrips', trips);
+            renderIncomingRequests(); renderTripMap(); toast('Booking accepted. Your truck is now marked busy until you complete the trip.');
+        }
+        function renderIncomingRequests() {
+            const box = document.getElementById('incomingRequests'); if (!box) return; const badge = document.getElementById('requestBadge');
+            if (activeUser?.role === 'transporter') { renderTransporterBookings(); return }
+            const requests = getBookingRequests().filter(r => activeUser && r.driverId === activeUser.id).slice().reverse();
+            const busy = activeUser ? activeTripForDriver(activeUser.id) : null; if (badge) badge.textContent = requests.filter(r => r.status === 'New').length + ' new';
+            box.innerHTML = (busy ? `<div class="notice"><b>Truck busy:</b> Complete your active trip (${esc(busy.from)} → ${esc(busy.to)}) before accepting another booking.</div>` : '') + (requests.length ? requests.map(r => `<div class="dashitem"><div><b>${esc(r.from)} → ${esc(r.to)}</b><small>${esc(r.cargo)} · ${esc(r.capacity)} · ${esc(r.date)}<br>From ${esc(r.requester)} · ${money(r.price)} · <strong>${esc(r.status)}</strong></small></div>${r.status === 'New' && !busy ? `<button class="btn primary small" onclick="updateRequest(${Number(r.id)})">Accept booking</button>` : r.status === 'New' && busy ? '<span class="chip">Truck busy</span>' : `<span class="chip">${esc(r.status)}</span>`}</div>`).join('') : '<div class="empty">No truck booking requests assigned to this driver yet.</div>');
+        }
+        function renderTransporterBookings() {
+            const el = document.getElementById('incomingRequests'); if (!el || activeUser?.role !== 'transporter') return;
+            const requests = getBookingRequests().filter(r => r.requesterId === activeUser.id || (!r.requesterId && r.requester === activeUser.id)).slice().reverse();
+            el.innerHTML = requests.length ? requests.map(r => `<div class="dashitem"><div><b>${esc(r.from)} → ${esc(r.to)}</b><small>${esc(r.cargo)} · ${esc(r.capacity)} · ${money(r.price)} · <strong>${esc(r.status)}</strong><br>Assigned driver: ${esc(r.driverId || 'Pending')}</small></div><span class="chip">${esc(r.status === 'New' ? 'Awaiting driver' : r.status)}</span></div>`).join('') : '<div class="empty">No truck bookings sent by this transporter yet. Go to Find trucks and request a booking.</div>';
+        }
+        function renderPoolLoads() {
+            const el = document.getElementById('poolLoads'); if (!el) return; const allPool = getArray('meritxPoolLoads');
+            if (activeUser?.role === 'driver') {
+                const pool = allPool.filter(x => x.requester === activeUser.id);
+                el.innerHTML = pool.length ? pool.slice().reverse().map(x => `<div class="dashitem"><div><b>${esc(x.from)} → ${esc(x.to)} · ${esc(x.weight)}</b><small>Your offer · ${esc(x.cargo)} · ${esc(x.status)}${x.acceptedBy ? ' · Accepted by ' + esc(x.acceptedBy) : ''}</small></div><span class="chip">${x.status === 'Offered' ? 'Waiting for transporter' : esc(x.status)}</span></div>`).join('') : '<div class="empty">No offers yet. Send a spare-capacity offer when your truck has available space.</div>';
+            } else if (activeUser?.role === 'transporter') {
+                el.innerHTML = allPool.length ? allPool.slice().reverse().map(x => `<div class="dashitem"><div><b>${esc(x.from)} → ${esc(x.to)} · ${esc(x.weight)}</b><small>Driver: ${esc(x.requester)} · ${esc(x.cargo)} · <strong>${esc(x.status)}</strong>${x.acceptedBy ? ' · Accepted by ' + esc(x.acceptedBy) : ''}</small></div>${x.status === 'Offered' ? `<button class="btn primary small" onclick="acceptPoolLoad(${Number(x.id)})">Accept driver offer</button>` : `<span class="chip">${esc(x.status)}</span>`}</div>`).join('') : '<div class="empty">No driver offers yet. Drivers send spare-capacity offers here; you can accept an offer.</div>';
+            } else el.innerHTML = '<div class="empty">Sign in to manage multi-load offers.</div>';
+        }
+        function offerSpareCapacity() {
+            if (activeUser?.role !== 'driver') { toast('Only drivers can send a spare-capacity offer.'); return }
+            const busy = activeTripForDriver(activeUser.id); if (busy) { toast('Your truck is on an active trip. Complete it before posting another capacity offer.'); return }
+            const from = prompt('Truck route — FROM city', 'Nagpur'); if (!from) return; const to = prompt('Truck route — TO city', 'Mumbai'); if (!to) return;
+            const cap = Number(prompt('Total truck capacity in tonnes', '50')); if (!cap || cap <= 0) return; const used = Number(prompt('Already booked load in tonnes', '20')); if (!Number.isFinite(used) || used < 0 || used > cap) { toast('Booked load must fit within truck capacity.'); return }
+            const spare = cap - used; if (spare <= 0) { toast('Truck is full: no spare capacity remains.'); return }
+            const arr = getArray('meritxPoolLoads'); arr.push({ id: Date.now(), from: from.trim(), to: to.trim(), weight: spare + ' tonnes spare of ' + cap + ' tonnes', capacity: cap, used, spare, requester: activeUser.id, cargo: 'General goods', status: 'Offered', createdAt: new Date().toISOString() }); putArray('meritxPoolLoads', arr); renderPoolLoads(); toast('Offer sent. Only transporters can accept it.');
+        }
+        function acceptPoolLoad(id) {
+            if (activeUser?.role !== 'transporter') { toast('Only transporters can accept multi-load offers.'); return }
+            const arr = getArray('meritxPoolLoads'), x = arr.find(y => Number(y.id) === Number(id)); if (!x || x.status !== 'Offered') { toast('This offer is no longer available.'); return }
+            const weight = Number(prompt('Shipment weight in tonnes (maximum ' + x.spare + ')', String(Math.min(5, x.spare)))); if (!Number.isFinite(weight) || weight <= 0 || weight > x.spare) { toast('Shipment weight must fit the driver’s remaining capacity.'); return }
+            x.status = 'Accepted'; x.acceptedBy = activeUser.id; x.acceptedWeight = weight; x.spare -= weight; x.weight = weight + ' tonnes accepted · ' + x.spare + ' tonnes still free'; x.acceptedAt = new Date().toISOString(); putArray('meritxPoolLoads', arr); renderPoolLoads(); toast('Multi-load offer accepted.');
+        }
+        function acceptUrgentBid(id) {
+            if (activeUser?.role !== 'driver') { toast('Only drivers can accept urgent bids.'); return }
+            if (activeTripForDriver(activeUser.id)) { toast('Your truck is already on an active trip. Complete it before accepting another job.'); return }
+            const bids = getArray('meritxUrgentBids'), b = bids.find(x => Number(x.id) === Number(id)); if (!b || b.status !== 'Awaiting driver') return;
+            b.status = 'Accepted by ' + activeUser.id; b.acceptedDriverId = activeUser.id; putArray('meritxUrgentBids', bids);
+            const trips = getArray('meritxTrips'); trips.push({ id: Date.now(), from: b.from, to: b.to, requester: b.requester, status: 'In progress', offer: b.offer, driverId: activeUser.id, bidId: b.id, createdAt: new Date().toISOString() }); putArray('meritxTrips', trips); renderBids(); renderTripMap(); renderIncomingRequests(); toast('Urgent job accepted. Your truck is busy until trip completion.');
+        }
+        function renderTripMap() {
+            const box = document.getElementById('tripMap'), status = document.getElementById('locationStatus'); if (!box || !status) return;
+            if (activeUser?.role !== 'driver') { box.innerHTML = 'Trip tracking is available in the assigned driver dashboard.'; status.textContent = 'Transporters can see booking status in their dashboard; only the assigned driver sees live trip tracking.'; return }
+            const allTrips = getArray('meritxTrips'); const trips = allTrips.filter(t => t.driverId === activeUser.id); const t = trips.filter(t => t.status !== 'Delivered' && t.status !== 'Completed').slice(-1)[0] || trips.slice(-1)[0];
+            if (!t) { box.innerHTML = 'No trip assigned to this driver'; status.textContent = 'Accept a booking or urgent bid to start trip tracking.'; return }
+            const done = t.status === 'Delivered' || t.status === 'Completed'; status.textContent = (done ? 'Last trip completed: ' : 'Active trip: ') + t.from + ' → ' + t.to + ' · ' + t.status + '. ' + (done ? 'You can accept a new booking now.' : 'Your truck is reserved until you complete this trip.');
+            const q = encodeURIComponent(t.from + ' to ' + t.to); box.innerHTML = `<iframe title="Trip route map" width="100%" height="220" style="border:0;border-radius:12px" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=72.5%2C18.8%2C80.0%2C21.5&layer=mapnik"></iframe><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><a class="btn soft small" target="_blank" rel="noopener" href="https://www.openstreetmap.org/search?query=${q}">Open route map ↗</a>${done ? '' : '<button class="btn primary small" onclick="completeDriverTrip(' + Number(t.id) + ')">✓ Mark trip complete</button>'}</div>`;
+        }
+        function completeDriverTrip(id) { if (activeUser?.role !== 'driver') { toast('Only the assigned driver can complete this trip.'); return } const trips = getArray('meritxTrips'), t = trips.find(x => Number(x.id) === Number(id) && x.driverId === activeUser.id); if (!t || ['Delivered', 'Completed'].includes(t.status)) { toast('Trip is already completed or unavailable.'); return } t.status = 'Delivered'; t.completedAt = new Date().toISOString(); putArray('meritxTrips', trips); const req = getBookingRequests(); const r = req.find(x => Number(x.id) === Number(t.bookingId)); if (r) r.status = 'Delivered'; saveBookingRequests(req); renderTripMap(); renderIncomingRequests(); toast('Shipment delivered. Your truck is available for new requests.'); }
+        // Correct marketplace booking ownership and keep each transporter's requests private.
+        const meritxTakeActionBase = takeAction;
+        takeAction = function (id, type) {
+            const all = [...seedTrucks, ...seedLoads, ...getCustom()], x = all.find(a => Number(a.id) === Number(id));
+            if (type === 'trucks') {
+                if (activeUser?.role !== 'transporter') { toast('Sign in as a transporter to request truck capacity.'); return }
+                if (!x) { toast('Listing not found.'); return }
+                const assignedDriver = x.driverId || (Number(x.id) === 2 ? 'driver2@meritx.demo' : 'driver@meritx.demo');
+                if (!confirm(`Send booking request for ${x.from} → ${x.to} at ${money(x.price)}? The assigned driver must accept it.`)) return;
+                const requests = getBookingRequests(); requests.push({ id: Date.now(), truckId: x.id, from: x.from, to: x.to, date: x.date || 'Flexible', capacity: x.capacity, cargo: x.cargo, price: x.price, requester: activeUser.id, requesterId: activeUser.id, driverId: assignedDriver, status: 'New', createdAt: new Date().toISOString() }); saveBookingRequests(requests); renderTransporterBookings(); toast('Request sent. The assigned driver must accept it.');
+            } else {
+                if (activeUser?.role !== 'transporter') { toast('Sign in as a transporter to post or bid on a shipment.'); return }
+                const base = Number(x?.price || 2000), offer = prompt('Urgent shipment bid in ₹. Add a premium if delivery is urgent:', String(Math.round(base * 1.2))); if (offer && Number(offer) > 0) { const bids = getArray('meritxUrgentBids'); bids.push({ id: Date.now(), from: x?.from || 'Nagpur', to: x?.to || 'Mumbai', cargo: x?.cargo || 'General goods', weight: x?.capacity || '1 tonne', base, offer: Number(offer), requester: activeUser.id, requesterId: activeUser.id, status: 'Awaiting driver', createdAt: new Date().toISOString() }); putArray('meritxUrgentBids', bids); renderBids(); toast('Urgent bid sent to drivers.') }
+            }
+        };
+        // Role-specific dashboard actions and sensible panel visibility.
+        const meritxLoginBase = loginDemo;
+        loginDemo = function (e) {
+            meritxLoginBase(e); if (!activeUser) return; const d = activeUser.role === 'driver';
+            document.getElementById('dashDesc').textContent = d ? 'Manage your truck, accept assigned bookings, offer unused capacity, and complete each trip before taking another full-load job.' : 'Post shipments, request truck bookings, accept driver multi-load offers, and track each request’s status.';
+            document.getElementById('liveTripPanel').style.display = d ? 'block' : 'none';
+            document.getElementById('bidPanel').style.display = d ? 'block' : 'none';
+            document.getElementById('incomingPanel').querySelector('h3').textContent = d ? 'Booking requests for your truck' : 'Your truck booking requests';
+            document.getElementById('incomingPanel').querySelector('p').textContent = d ? 'Only you can accept requests assigned to your driver account. An active trip keeps your truck busy.' : 'Your requests stay private to this transporter account. The assigned driver accepts or rejects by handling the request.';
+            document.getElementById('poolPanel').querySelector('h3').textContent = d ? 'Offer spare truck capacity' : 'Multi-load offers from drivers';
+            document.getElementById('poolPanel').querySelector('p').textContent = d ? 'Send an offer only when spare capacity is available. You cannot accept your own offer.' : 'Drivers send spare-capacity offers; your only action here is to accept an available offer.';
+            document.querySelector('#poolPanel button').style.display = d ? 'inline-flex' : 'none';
+            // Driver can post a shipment from the dashboard; transporter can post shipment too.
+            renderIncomingRequests(); renderPoolLoads(); renderTripMap();
+        };
+
+        /* MERITX workflow fixes: broadcast new bookings to both drivers, first accept wins, allow partial-load offers during a trip. */
+        function renderIncomingRequests() {
+            const box = document.getElementById('incomingRequests'); if (!box) return;
+            const badge = document.getElementById('requestBadge');
+            if (activeUser?.role === 'transporter') { renderTransporterBookings(); return }
+            if (activeUser?.role !== 'driver') { box.innerHTML = '<div class="empty">Sign in as a driver to view open booking requests.</div>'; return }
+            const requests = getBookingRequests().filter(r => r.status === 'New' || r.driverId === activeUser.id).slice().reverse();
+            if (badge) badge.textContent = requests.filter(r => r.status === 'New').length + ' open';
+            box.innerHTML = requests.length ? requests.map(r => `<div class="dashitem"><div><b>${esc(r.from)} → ${esc(r.to)}</b><small>${esc(r.cargo)} · ${esc(r.capacity)} · ${esc(r.date || 'Flexible')}<br>From ${esc(r.requester || r.requesterId || 'Transporter')} · ${money(r.price)} · <strong>${esc(r.status)}</strong>${r.driverId ? ' · Driver: ' + esc(r.driverId) : ' · Open to both drivers'}</small></div>${r.status === 'New' && !activeTripForDriver(activeUser.id) ? `<button class="btn primary small" onclick="updateRequest(${Number(r.id)})">Accept booking</button>` : r.status === 'New' ? '<span class="chip">Finish active trip first</span>' : `<span class="chip">${esc(r.status)}</span>`}</div>`).join('') : '<div class="empty">No open booking requests. New transporter requests will appear for both drivers.</div>';
+        }
+        function updateRequest(id) {
+            if (activeUser?.role !== 'driver') { toast('Only drivers can accept a truck booking.'); return }
+            if (activeTripForDriver(activeUser.id)) { toast('Your truck is busy. Complete your current trip before accepting another full-load booking.'); return }
+            const requests = getBookingRequests(), r = requests.find(x => Number(x.id) === Number(id));
+            if (!r || r.status !== 'New') { toast('This request has already been accepted or is no longer available. Refresh your requests.'); renderIncomingRequests(); return }
+            r.status = 'Accepted'; r.driverId = activeUser.id; r.acceptedAt = new Date().toISOString();
+            if (!saveBookingRequests(requests)) return;
+            const trips = getArray('meritxTrips'); trips.push({ id: Date.now(), from: r.from, to: r.to, requester: r.requester || r.requesterId, status: 'Accepted', offer: r.price, driverId: activeUser.id, bookingId: r.id, capacityTonnes: null, usedTonnes: null, createdAt: new Date().toISOString() }); putArray('meritxTrips', trips);
+            renderIncomingRequests(); renderTransporterBookings(); renderTripMap(); toast('Booking accepted by ' + activeUser.id + '. It is now assigned to this driver only.');
+        }
+        function renderTransporterBookings() {
+            const el = document.getElementById('incomingRequests'); if (!el || activeUser?.role !== 'transporter') return;
+            const requests = getBookingRequests().filter(r => (r.requesterId || r.requester) === activeUser.id).slice().reverse();
+            el.innerHTML = requests.length ? requests.map(r => `<div class="dashitem"><div><b>${esc(r.from)} → ${esc(r.to)}</b><small>${esc(r.cargo)} · ${esc(r.capacity)} · ${money(r.price)} · <strong>${esc(r.status)}</strong><br>Assigned driver: ${esc(r.driverId || 'Open to both drivers')}</small></div><span class="chip">${esc(r.status === 'New' ? 'Waiting for either driver' : r.status)}</span></div>`).join('') : '<div class="empty">Your truck booking requests and their status will appear here.</div>';
+        }
+        function takeAction(id, type) {
+            const all = [...seedTrucks, ...seedLoads, ...getCustom()], x = all.find(a => Number(a.id) === Number(id));
+            if (type === 'trucks') {
+                if (activeUser?.role !== 'transporter') { toast('Sign in as a transporter to request truck capacity.'); return }
+                if (!x) { toast('Listing not found.'); return }
+                if (!confirm(`Send this truck booking request to BOTH available drivers?\n\n${x.from} → ${x.to}\nQuote: ${money(x.price)}\nThe first eligible driver to accept will get the booking.`)) return;
+                const requests = getBookingRequests(); requests.push({ id: Date.now(), truckId: x.id, from: x.from, to: x.to, date: x.date || 'Flexible', capacity: x.capacity, cargo: x.cargo, price: x.price, requester: activeUser.id, requesterId: activeUser.id, driverId: null, status: 'New', createdAt: new Date().toISOString() });
+                if (saveBookingRequests(requests)) { renderTransporterBookings(); toast('Request sent to both drivers. The first available driver to accept gets it.'); }
+            } else {
+                if (activeUser?.role !== 'transporter') { toast('Sign in as a transporter to send a shipment offer.'); return }
+                if (!x) { toast('Shipment listing not found.'); return }
+                const base = Number(x.price || 2000), offer = prompt('Urgent shipment offer in ₹. This offer will be visible to BOTH drivers:', String(Math.round(base * 1.2)));
+                if (offer && Number(offer) > 0) { const bids = getArray('meritxUrgentBids'); bids.push({ id: Date.now(), from: x.from, to: x.to, cargo: x.cargo || 'General goods', weight: x.capacity || '1 tonne', base, offer: Number(offer), requester: activeUser.id, requesterId: activeUser.id, status: 'Awaiting driver', createdAt: new Date().toISOString() }); putArray('meritxUrgentBids', bids); renderBids(); toast('Shipment offer sent. Both drivers can see it; the first eligible driver to accept gets the job.'); }
+            }
+        }
+        function offerSpareCapacity() {
+            if (activeUser?.role !== 'driver') { toast('Only a driver can send a spare-capacity offer.'); return }
+            const trips = getArray('meritxTrips').filter(t => t.driverId === activeUser.id && !['Delivered', 'Completed'].includes(t.status));
+            if (!trips.length) { toast('Accept a trip first, then offer any unused truck space.'); return }
+            const t = trips[trips.length - 1];
+            const cap = Number(prompt('Enter your truck TOTAL capacity in tonnes', '20')); if (!Number.isFinite(cap) || cap <= 0) return;
+            const used = Number(prompt('How many tonnes are ALREADY loaded/booked in this truck?', '12')); if (!Number.isFinite(used) || used < 0 || used > cap) { toast('Already-loaded weight must be between 0 and total capacity.'); return }
+            const spare = Number((cap - used).toFixed(3)); if (spare <= 0) { toast('Truck is full. No spare capacity is available.'); return }
+            const from = prompt('Offer route FROM city', t.from || 'Nagpur'); if (!from) return; const to = prompt('Offer route TO city', t.to || 'Mumbai'); if (!to) return;
+            const arr = getArray('meritxPoolLoads'); arr.push({ id: Date.now(), from: from.trim(), to: to.trim(), capacity: cap, used, spare, weight: `${spare} tonnes available of ${cap} tonnes total`, requester: activeUser.id, driverId: activeUser.id, bookingTripId: t.id, cargo: 'General goods', status: 'Offered', createdAt: new Date().toISOString() }); putArray('meritxPoolLoads', arr); renderPoolLoads(); toast(`Spare capacity offer sent to all transporters: ${spare} tonnes available.`);
+        }
+        function renderPoolLoads() {
+            const el = document.getElementById('poolLoads'); if (!el) return; const all = getArray('meritxPoolLoads');
+            if (activeUser?.role === 'driver') {
+                const rows = all.filter(x => x.requester === activeUser.id);
+                el.innerHTML = rows.length ? rows.slice().reverse().map(x => `<div class="dashitem"><div><b>${esc(x.from)} → ${esc(x.to)}</b><small>${esc(x.spare)} tonnes free / ${esc(x.capacity)} tonnes total · ${esc(x.status)}${x.acceptedBy ? ' · Last accepted by ' + esc(x.acceptedBy) : ''}</small></div><span class="chip">${x.status === 'Offered' ? 'Waiting for transporter' : x.status === 'Partially accepted' ? 'Partially filled' : esc(x.status)}</span></div>`).join('') : '<div class="empty">Accept a trip, then send an offer for any spare capacity left in your truck.</div>';
+            } else if (activeUser?.role === 'transporter') {
+                el.innerHTML = all.filter(x => Number(x.spare) > 0 && ['Offered', 'Partially accepted'].includes(x.status)).length ? all.filter(x => Number(x.spare) > 0 && ['Offered', 'Partially accepted'].includes(x.status)).slice().reverse().map(x => `<div class="dashitem"><div><b>${esc(x.from)} → ${esc(x.to)}</b><small>Driver: ${esc(x.requester)} · ${esc(x.spare)} tonnes available of ${esc(x.capacity)} tonnes · ${esc(x.status)}</small></div><button class="btn primary small" onclick="acceptPoolLoad(${Number(x.id)})">Accept offer</button></div>`).join('') : '<div class="empty">No available driver spare-capacity offers right now.</div>';
+            } else el.innerHTML = '<div class="empty">Sign in to view offers.</div>';
+        }
+        function acceptPoolLoad(id) {
+            if (activeUser?.role !== 'transporter') { toast('Only transporters can accept a driver capacity offer.'); return }
+            const arr = getArray('meritxPoolLoads'), x = arr.find(y => Number(y.id) === Number(id)); if (!x || !['Offered', 'Partially accepted'].includes(x.status) || Number(x.spare) <= 0) { toast('This offer has no remaining space. Refresh the dashboard.'); renderPoolLoads(); return }
+            const weight = Number(prompt('Shipment weight in tonnes (maximum ' + x.spare + ' tonnes)', String(Math.min(1, Number(x.spare))))); if (!Number.isFinite(weight) || weight <= 0 || weight > Number(x.spare)) { toast('Shipment weight must fit within the available spare capacity.'); return }
+            x.acceptedLoads = x.acceptedLoads || []; x.acceptedLoads.push({ transporterId: activeUser.id, weight, acceptedAt: new Date().toISOString() }); x.spare = Number((Number(x.spare) - weight).toFixed(3)); x.status = x.spare > 0 ? 'Partially accepted' : 'Capacity full'; x.weight = `${x.spare} tonnes remaining of ${x.capacity} tonnes total`; x.acceptedBy = activeUser.id; putArray('meritxPoolLoads', arr); renderPoolLoads(); toast(x.spare > 0 ? `Offer accepted. ${x.spare} tonnes remain available.` : 'Offer accepted. Truck capacity is now full.');
+        }
+        function acceptUrgentBid(id) {
+            if (activeUser?.role !== 'driver') { toast('Only drivers can accept shipment offers.'); return }
+            if (activeTripForDriver(activeUser.id)) { toast('Your truck is busy. Complete the active trip before accepting another full-load job.'); return }
+            const bids = getArray('meritxUrgentBids'), b = bids.find(x => Number(x.id) === Number(id)); if (!b || b.status !== 'Awaiting driver') { toast('Another driver may already have accepted this offer. Refresh the dashboard.'); renderBids(); return }
+            b.status = 'Accepted by ' + activeUser.id; b.acceptedDriverId = activeUser.id; b.acceptedAt = new Date().toISOString(); putArray('meritxUrgentBids', bids);
+            const trips = getArray('meritxTrips'); trips.push({ id: Date.now(), from: b.from, to: b.to, requester: b.requester, status: 'In transit', offer: b.offer, driverId: activeUser.id, bidId: b.id, createdAt: new Date().toISOString() }); putArray('meritxTrips', trips); renderBids(); renderTripMap(); renderIncomingRequests(); toast('Offer accepted. It is now assigned to ' + activeUser.id + '.');
+        }
+        function loginDemo(e) {
+            e.preventDefault(); const id = document.getElementById('loginId').value.trim(), key = document.getElementById('loginKey').value.trim(); const accounts = { driver: { 'driver@meritx.demo': 'MERITX-DRIVER-26', 'driver2@meritx.demo': 'MERITX-DRIVER-27' }, transporter: { 'shipper@meritx.demo': 'MERITX-SHIP-26', 'shipper2@meritx.demo': 'MERITX-SHIP-27' } }; if (!accounts[authRole] || accounts[authRole][id] !== key) { document.getElementById('loginMsg').textContent = 'The credentials do not match. Please check the access details and try again.'; return }
+            activeUser = { role: authRole, id }; document.getElementById('authView').style.display = 'none'; document.getElementById('dashView').classList.add('show'); const d = activeUser.role === 'driver'; document.getElementById('dashRole').textContent = d ? 'TRUCK DRIVER DESK' : 'TRANSPORTER / MSME DESK'; document.getElementById('dashTitle').textContent = d ? 'Welcome back, ' + (id.startsWith('driver2') ? 'Amit' : 'Rajesh') + '.' : (id.startsWith('shipper2') ? 'Welcome, Transporter 2.' : 'Welcome, Transporter 1.'); document.getElementById('dashDesc').textContent = d ? 'Manage your assigned trip, offer spare truck capacity, and update delivery status.' : 'Post shipments, request trucks, accept driver spare-capacity offers, and monitor your own requests.'; document.getElementById('dashCount').textContent = ''; document.getElementById('dashMoney').textContent = ''; document.getElementById('liveTripPanel').style.display = d ? 'block' : 'none'; document.getElementById('bidPanel').style.display = d ? 'block' : 'none'; document.getElementById('quickOne').textContent = d ? 'Post available truck' : 'Post a shipment'; document.getElementById('quickOneSub').textContent = d ? 'Share your route and free capacity.' : 'Publish cargo details and invite carriers.'; document.querySelector('#poolPanel h3').textContent = d ? 'Spare capacity from your active trip' : 'Available driver multi-load offers'; document.querySelector('#poolPanel p').textContent = d ? 'After accepting a trip, enter total truck capacity and loaded weight to offer the unused space.' : 'Accept available driver offers; requests are sent by drivers and you can only accept them.'; document.querySelector('#poolPanel button').style.display = d ? 'inline-flex' : 'none'; document.getElementById('incomingPanel').querySelector('h3').textContent = d ? 'Open truck booking requests' : 'Your truck booking requests'; document.getElementById('incomingPanel').querySelector('p').textContent = d ? 'New requests are visible to both drivers. The first available driver to accept gets assigned.' : 'Track the status of bookings you requested. You do not accept truck bookings.'; const duplicate = document.getElementById('duplicatePostShipment'); if (duplicate) duplicate.style.display = 'none'; renderIncomingRequests(); renderBids(); renderPoolLoads(); renderTripMap(); if (!d) renderTransporterBookings();
+        }
+
+    </script>
+
+</body>
+
+</html>
